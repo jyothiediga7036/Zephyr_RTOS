@@ -1,0 +1,8 @@
+description: Synthetic RAM-backed device for the TechDhaba Day 5 lab
+compatible: "techdhaba,day5-demo"
+include: base.yaml
+properties:
+  initial-value:
+    type: int
+    required: true
+    description: Initial value of the synthetic device

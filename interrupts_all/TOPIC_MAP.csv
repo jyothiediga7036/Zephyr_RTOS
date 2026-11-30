@@ -1,0 +1,79 @@
+Lesson section,Topic,Example folders
+01,Zephyr Day 5,01_callback_context
+02,What you will learn,01_callback_context
+03,Our event-monitor example,19_combined_event_monitor
+04,A suggested teaching day,19_combined_event_monitor
+05,What Days 3 and 4 gave us,02_isr_to_semaphore; 03_isr_to_message_queue; 04_isr_to_workqueue
+06,Who calls this function?,01_callback_context; 26_static_threads_without_main
+07,An interrupt is an urgent notification,20_static_irq_connect
+08,Polling and interrupts,14_uart_polling; 15_uart_irq_receive
+09,The interrupt path,20_static_irq_connect; 24_irq_priority_nesting
+10,IRQ priority and thread priority,24_irq_priority_nesting
+11,A short ISR has a clear job,20_static_irq_connect
+12,Calls inside a regular ISR,02_isr_to_semaphore; 03_isr_to_message_queue; 04_isr_to_workqueue
+13,A static interrupt connection,20_static_irq_connect
+14,A dynamic interrupt connection,21_dynamic_irq_connect
+15,Static and dynamic are different,20_static_irq_connect; 21_dynamic_irq_connect; 22_direct_irq
+16,A direct ISR has a shorter entry path,22_direct_irq
+17,Zero-latency interrupts have strict rules,23_zero_latency_irq
+18,Direct and zero-latency,22_direct_irq; 23_zero_latency_irq
+19,A worker finishes the longer job,02_isr_to_semaphore; 03_isr_to_message_queue; 04_isr_to_workqueue
+20,A semaphore signals an event,02_isr_to_semaphore
+21,A message queue carries a small record,03_isr_to_message_queue
+22,One work item can combine requests,04_isr_to_workqueue
+23,A kernel timer watches the system clock,05_one_shot_timer; 06_periodic_stop_restart
+24,A one-shot timer expires once,05_one_shot_timer
+25,A periodic timer repeats,06_periodic_stop_restart
+26,The expiry handler stays short,02_isr_to_semaphore
+27,Timer expiry and delayed work,07_delayable_work
+28,Stopping and restarting a timer,06_periodic_stop_restart
+29,A timestamp and a worker delay,08_timestamp_worker_delay
+30,Timer events reach a worker,03_isr_to_message_queue
+31,A queue overflow experiment,25_queue_overload
+32,A device object represents one instance,10_device_model_instances
+33,The useful fields in struct device,10_device_model_instances
+34,The application calls a subsystem API,10_device_model_instances; 14_uart_polling
+35,What devicetree contributes,10_device_model_instances
+36,"Description, build and runtime",10_device_model_instances
+37,Initialization follows ordered levels,09_initialization_order
+38,Initialization priority is another number,09_initialization_order
+39,DEVICE_DT_GET and readiness,10_device_model_instances
+40,SYS_INIT runs a boot function,09_initialization_order
+41,A software device teaches the structure,10_device_model_instances
+42,Read-only configuration and mutable state,10_device_model_instances
+43,A small API table,10_device_model_instances
+44,Creating each device instance,10_device_model_instances
+45,The lab binding and overlay,10_device_model_instances
+46,A driver debugging checklist,10_device_model_instances
+47,GPIO describes a digital pin,11_gpio_logical_output
+48,A devicetree GPIO specification,11_gpio_logical_output; 12_gpio_callback_signal
+49,Logical state and electrical level,11_gpio_logical_output
+50,A GPIO callback receives the event,12_gpio_callback_signal
+51,Callback registration and interrupt enable,12_gpio_callback_signal
+52,One press may create several edges,13_gpio_debounce
+53,Delayed work checks the settled input,13_gpio_debounce
+54,The debounce handler runs in a thread,13_gpio_debounce
+55,A debounced button and LED,13_gpio_debounce
+56,UART carries a stream of bytes,14_uart_polling
+57,The three UART access modes,14_uart_polling; 15_uart_irq_receive; 17_uart_async_transmit; 18_uart_async_receive
+58,Polling starts with simple calls,14_uart_polling
+59,A dedicated lab UART avoids contention,14_uart_polling
+60,Interrupt-driven RX needs a callback,15_uart_irq_receive
+61,The RX callback drains available bytes,15_uart_irq_receive
+62,Interrupt-driven TX needs progress tracking,16_uart_irq_transmit
+63,The async API owns buffers temporarily,17_uart_async_transmit
+64,Important async events,17_uart_async_transmit; 18_uart_async_receive
+65,RX data uses an offset and a length,18_uart_async_receive
+66,Two buffers allow continuous reception,18_uart_async_receive
+67,DMA still needs CPU coordination,17_uart_async_transmit; 18_uart_async_receive
+68,Configuration selects an API,14_uart_polling; 15_uart_irq_receive; 17_uart_async_transmit; 18_uart_async_receive
+69,Wiring and terminal checks,14_uart_polling
+70,The same echo task in two modes,14_uart_polling; 15_uart_irq_receive
+71,An interrupt storm,16_uart_irq_transmit; 20_static_irq_connect
+72,A UART with no visible output,14_uart_polling; 15_uart_irq_receive; 17_uart_async_transmit; 18_uart_async_receive
+73,The event path needs a loss policy,25_queue_overload
+74,A combined event monitor,19_combined_event_monitor
+75,Questions to check understanding,01_callback_context; 20_static_irq_connect; 23_zero_latency_irq; 18_uart_async_receive
+76,More questions for driver work,04_isr_to_workqueue; 10_device_model_instances; 18_uart_async_receive
+77,What learners should now demonstrate,19_combined_event_monitor
+78,Official reference material,REFERENCES.md

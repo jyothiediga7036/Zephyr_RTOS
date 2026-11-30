@@ -1,0 +1,4 @@
+/ {
+    demo0: demo0 { compatible = "techdhaba,day5-demo"; initial-value = <10>; status = "okay"; };
+    demo1: demo1 { compatible = "techdhaba,day5-demo"; initial-value = <100>; status = "okay"; };
+};
