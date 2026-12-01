@@ -1,0 +1,5 @@
+west:
+  command: /home/mirafra/zephyrproject/.venv/bin/west build -b qemu_x86 -p always
+    -- -DOVERLAY_CONFIG=overlay-e1000.conf
+  topdir: /home/mirafra/zephyrproject
+  version: 1.5.0
