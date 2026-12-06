@@ -1,0 +1,8 @@
+2026-12-05 16:34:24,029 - twister - INFO - Using Ninja..
+2026-12-05 16:34:24,104 - twister - INFO - Zephyr version: v4.4.0
+2026-12-05 16:34:24,107 - twister - DEBUG - Running cmake script /home/mirafra/zephyrproject/zephyr/cmake/verify-toolchain.cmake
+2026-12-05 16:34:24,107 - twister - DEBUG - Calling cmake: /usr/bin/cmake -DFORMAT=json -P /home/mirafra/zephyrproject/zephyr/cmake/verify-toolchain.cmake
+2026-12-05 16:34:24,518 - twister - DEBUG - Finished running /home/mirafra/zephyrproject/zephyr/cmake/verify-toolchain.cmake
+2026-12-05 16:34:24,518 - twister - INFO - Using 'zephyr/gnu' toolchain variant.
+2026-12-05 16:34:25,575 - twister - DEBUG - Reading testsuite configuration files under /home/mirafra/zephyrproject/zephyr/samples/twister...
+2026-12-05 16:34:25,575 - twister - ERROR - No testsuites found at the specified location...

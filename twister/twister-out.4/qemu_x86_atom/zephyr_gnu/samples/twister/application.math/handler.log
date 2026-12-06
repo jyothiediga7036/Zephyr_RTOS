@@ -1,0 +1,24 @@
+SeaBIOS (version zephyr-v1.16.3-2-0-gf8da0cc-zephyr)
+Booting from ROM..
+*** Booting Zephyr OS build v4.4.0 ***
+Running TESTSUITE math_test
+===================================================================
+START - test_addition
+ PASS - test_addition in 0.001 seconds
+===================================================================
+START - test_subtraction
+ PASS - test_subtraction in 0.001 seconds
+===================================================================
+TESTSUITE math_test succeeded
+
+------ TESTSUITE SUMMARY START ------
+
+SUITE PASS - 100.00% [math_test]: pass = 2, fail = 0, skip = 0, total = 2 duration = 0.002 seconds
+ - PASS - [math_test.test_addition] duration = 0.001 seconds
+ - PASS - [math_test.test_subtraction] duration = 0.001 seconds
+
+------ TESTSUITE SUMMARY END ------
+
+===================================================================
+RunID: 8699ab8288ae29c1978d704bcf774d79
+PROJECT EXECUTION SUCCESSFUL

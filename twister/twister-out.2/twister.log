@@ -1,0 +1,49 @@
+2026-12-05 16:35:45,363 - twister - INFO - Using Ninja..
+2026-12-05 16:35:45,438 - twister - INFO - Zephyr version: v4.4.0
+2026-12-05 16:35:45,440 - twister - DEBUG - Running cmake script /home/mirafra/zephyrproject/zephyr/cmake/verify-toolchain.cmake
+2026-12-05 16:35:45,440 - twister - DEBUG - Calling cmake: /usr/bin/cmake -DFORMAT=json -P /home/mirafra/zephyrproject/zephyr/cmake/verify-toolchain.cmake
+2026-12-05 16:35:45,834 - twister - DEBUG - Finished running /home/mirafra/zephyrproject/zephyr/cmake/verify-toolchain.cmake
+2026-12-05 16:35:45,834 - twister - INFO - Using 'zephyr/gnu' toolchain variant.
+2026-12-05 16:35:46,648 - twister - DEBUG - Reading testsuite configuration files under /home/mirafra/zephyrproject/zephyr/samples/twister...
+2026-12-05 16:35:46,648 - twister - DEBUG - Found possible testsuite in /home/mirafra/zephyrproject/zephyr/samples/twister
+2026-12-05 16:35:46,650 - twister - DEBUG - No duplicates found.
+2026-12-05 16:35:46,650 - twister - DEBUG -  platform filter: ['qemu_x86']
+2026-12-05 16:35:46,650 - twister - DEBUG - platform_pattern: []
+2026-12-05 16:35:46,650 - twister - DEBUG -    vendor filter: []
+2026-12-05 16:35:46,650 - twister - DEBUG -      arch_filter: None
+2026-12-05 16:35:46,650 - twister - DEBUG -       tag_filter: None
+2026-12-05 16:35:46,650 - twister - DEBUG -      exclude_tag: None
+2026-12-05 16:35:46,650 - twister - DEBUG - Checking platform filter: ['qemu_x86']
+2026-12-05 16:35:46,651 - twister - INFO - Building initial testsuite list...
+2026-12-05 16:35:46,651 - twister - INFO - Built testsuite list in 0.00 seconds
+2026-12-05 16:35:46,651 - twister - INFO - Writing JSON report /home/mirafra/zephyrproject/zephyr/samples/twister/twister-out/testplan.json
+2026-12-05 16:35:46,673 - twister - INFO - JOBS: 8
+2026-12-05 16:35:46,673 - twister - INFO - Adding tasks to the queue...
+2026-12-05 16:35:46,673 - twister - DEBUG - adding qemu_x86/atom/zephyr/gnu/application.math
+2026-12-05 16:35:46,674 - twister - INFO - Added initial list of jobs to queue
+2026-12-05 16:35:46,683 - twister - DEBUG - Running cmake on /home/mirafra/zephyrproject/zephyr/samples/twister for qemu_x86/atom
+2026-12-05 16:35:46,684 - twister - DEBUG - Calling cmake: /usr/bin/cmake -B/home/mirafra/zephyrproject/zephyr/samples/twister/twister-out/qemu_x86_atom/zephyr_gnu/samples/twister/application.math -DTC_RUNID=65cf8f669bf7c899b2b98adb7693d49d -DTC_NAME=application.math -DCONFIG_COMPILER_WARNINGS_AS_ERRORS=y -DEXTRA_GEN_EDT_ARGS=--edtlib-Werror -GNinja -DPython3_EXECUTABLE=/home/mirafra/zephyrproject/.venv/bin/python -DZEPHYR_TOOLCHAIN_VARIANT=zephyr/gnu -S/home/mirafra/zephyrproject/zephyr/samples/twister -DQEMU_PIPE=/home/mirafra/zephyrproject/zephyr/samples/twister/twister-out/qemu_x86_atom/zephyr_gnu/samples/twister/application.math/qemu-fifo -DBOARD=qemu_x86/atom
+2026-12-05 16:35:46,693 - twister - DEBUG - Launched 8 jobs
+2026-12-05 16:35:52,048 - twister - ERROR - CMake build failure: /home/mirafra/zephyrproject/zephyr/samples/twister for qemu_x86/atom
+2026-12-05 16:35:52,051 - twister - ERROR - qemu_x86/atom             application.math                                   [31mERROR[39m: CMake build failure
+2026-12-05 16:35:52,051 - twister - ERROR - see: [33m/home/mirafra/zephyrproject/zephyr/samples/twister/twister-out/qemu_x86_atom/zephyr_gnu/samples/twister/application.math/build.log[39m
+2026-12-05 16:35:52,055 - twister - INFO - 1 test scenarios (1 configurations) selected, 0 configurations filtered (0 by static filter, 0 at runtime).
+2026-12-05 16:35:52,059 - twister - INFO - [32m0 of 1[39m executed test configurations passed (0.00%), 0 built (not run), 0 failed, [31m1[39m errored, with no warnings in 6.70 seconds.
+2026-12-05 16:35:52,060 - twister - INFO - 0 of 2 executed test cases passed (0.00%), 2 errored on 1 out of total 1473 platforms (0.07%).
+2026-12-05 16:35:52,060 - twister - INFO - [32m0[39m test configurations executed on platforms, [36m1[39m test configurations were only built.
+2026-12-05 16:35:52,060 - twister - INFO - Saving reports...
+2026-12-05 16:35:52,060 - twister - INFO - Writing JSON report /home/mirafra/zephyrproject/zephyr/samples/twister/twister-out/twister.json
+2026-12-05 16:35:52,060 - twister - INFO - Writing xunit report /home/mirafra/zephyrproject/zephyr/samples/twister/twister-out/twister.xml...
+2026-12-05 16:35:52,068 - twister - INFO - Writing xunit report /home/mirafra/zephyrproject/zephyr/samples/twister/twister-out/twister_report.xml...
+2026-12-05 16:35:52,069 - twister - INFO - -+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+2026-12-05 16:35:52,069 - twister - INFO - The following issues were found (showing the top 10 items):
+2026-12-05 16:35:52,069 - twister - INFO - 1) application.math on qemu_x86/atom error (CMake build failure - /home/mirafra/zephyrproject/zephyr/samples/twister/prj.conf:1: warning: 'Y' is not a valid value for the bool symbol ZTEST (defined at subsys/testsuite/ztest/Kconfig:4). Assignment ignored.)
+2026-12-05 16:35:52,069 - twister - INFO - 
+2026-12-05 16:35:52,069 - twister - INFO - To rerun the tests, call twister using the following commandline:
+2026-12-05 16:35:52,069 - twister - INFO - west twister -p <PLATFORM> -s <TEST ID>, for example:
+2026-12-05 16:35:52,069 - twister - INFO - 
+2026-12-05 16:35:52,069 - twister - INFO - west twister -p qemu_x86/atom -s application.math
+2026-12-05 16:35:52,069 - twister - INFO - or with west:
+2026-12-05 16:35:52,069 - twister - INFO - west build -p -b qemu_x86/atom . -T application.math
+2026-12-05 16:35:52,069 - twister - INFO - -+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+2026-12-05 16:35:52,069 - twister - INFO - Run completed

@@ -1,0 +1,11 @@
+<testsuites>
+	<testsuite name="application.math" time="1.09" timestamp="2026-12-05T21:29:25.910708" tests="2" failures="0" errors="0" skipped="0">
+		<properties>
+			<property name="version" value="v4.4.0" />
+			<property name="platform" value="qemu_x86/atom" />
+			<property name="architecture" value="x86" />
+		</properties>
+		<testcase classname="application.math" name="application.math.math_test.subtraction" time="0.00" />
+		<testcase classname="application.math" name="application.math.math_test.addition" time="0.00" />
+	</testsuite>
+</testsuites>

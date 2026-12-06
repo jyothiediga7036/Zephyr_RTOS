@@ -1,0 +1,9 @@
+tests:
+  application.math:
+    tags:
+      - math
+
+    platform_allow:
+      - qemu_x86
+
+    harness: ztest

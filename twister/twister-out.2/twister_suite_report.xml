@@ -1,0 +1,83 @@
+<testsuites>
+	<testsuite name="application.math" time="0.0" timestamp="2026-12-05T16:35:46.651621" tests="2" failures="0" errors="2" skipped="0">
+		<properties>
+			<property name="version" value="v4.4.0" />
+			<property name="platform" value="qemu_x86/atom" />
+			<property name="architecture" value="x86" />
+		</properties>
+		<testcase classname="application.math" name="application.math.math_test.subtraction" time="0.00">
+			<error type="failure" message="CMake build failure - /home/mirafra/zephyrproject/zephyr/samples/twister/prj.conf:1: warning: 'Y' is not a valid value for the bool symbol ZTEST (defined at subsys/testsuite/ztest/Kconfig:4). Assignment ignored.">Loading Zephyr default modules (Zephyr base).
+-- Application: /home/mirafra/zephyrproject/zephyr/samples/twister
+-- CMake version: 3.22.1
+-- Found Python3: /home/mirafra/zephyrproject/.venv/bin/python (found suitable version "3.12.16", minimum required is "3.12") found components: Interpreter 
+-- Cache files will be written to: /home/mirafra/.cache/zephyr
+-- Zephyr version: 4.4.0 (/home/mirafra/zephyrproject/zephyr)
+-- Found west (found suitable version "1.5.0", minimum required is "0.14.0")
+-- Board: qemu_x86, qualifiers: atom
+-- Found host-tools: zephyr 1.0.1 (/home/mirafra/zephyr-sdk-1.0.1)
+-- Found toolchain: zephyr 1.0.1 (/home/mirafra/zephyr-sdk-1.0.1)
+-- Found Dtc: /home/mirafra/zephyr-sdk-1.0.1/hosttools/sysroots/x86_64-pokysdk-linux/usr/bin/dtc (found suitable version "1.7.0", minimum required is "1.4.6") 
+-- Found BOARD.dts: /home/mirafra/zephyrproject/zephyr/boards/qemu/x86/qemu_x86.dts
+-- Generated zephyr.dts: /home/mirafra/zephyrproject/zephyr/samples/twister/twister-out/qemu_x86_atom/zephyr_gnu/samples/twister/application.math/zephyr/zephyr.dts
+-- Generated pickled edt: /home/mirafra/zephyrproject/zephyr/samples/twister/twister-out/qemu_x86_atom/zephyr_gnu/samples/twister/application.math/zephyr/edt.pickle
+-- Generated devicetree_generated.h: /home/mirafra/zephyrproject/zephyr/samples/twister/twister-out/qemu_x86_atom/zephyr_gnu/samples/twister/application.math/zephyr/include/generated/zephyr/devicetree_generated.h
+
+/home/mirafra/zephyrproject/zephyr/samples/twister/prj.conf:1: warning: 'Y' is not a valid value for the bool symbol ZTEST (defined at subsys/testsuite/ztest/Kconfig:4). Assignment ignored.
+Parsing /home/mirafra/zephyrproject/zephyr/Kconfig
+Loaded configuration '/home/mirafra/zephyrproject/zephyr/boards/qemu/x86/qemu_x86_defconfig'
+Merged configuration '/home/mirafra/zephyrproject/zephyr/samples/twister/prj.conf'
+Merged configuration '/home/mirafra/zephyrproject/zephyr/samples/twister/twister-out/qemu_x86_atom/zephyr_gnu/samples/twister/application.math/zephyr/misc/generated/extra_kconfig_options.conf'
+
+error: Aborting due to Kconfig warnings
+
+CMake Error at /home/mirafra/zephyrproject/zephyr/cmake/modules/kconfig.cmake:424 (message):
+  command failed with return code: 1
+Call Stack (most recent call first):
+  /home/mirafra/zephyrproject/zephyr/cmake/modules/zephyr_default.cmake:129 (include)
+  /home/mirafra/zephyrproject/zephyr/share/zephyr-package/cmake/ZephyrConfig.cmake:66 (include)
+  /home/mirafra/zephyrproject/zephyr/share/zephyr-package/cmake/ZephyrConfig.cmake:92 (include_boilerplate)
+  CMakeLists.txt:2 (find_package)
+
+
+-- Configuring incomplete, errors occurred!
+</error>
+		</testcase>
+		<testcase classname="application.math" name="application.math.math_test.addition" time="0.00">
+			<error type="failure" message="CMake build failure - /home/mirafra/zephyrproject/zephyr/samples/twister/prj.conf:1: warning: 'Y' is not a valid value for the bool symbol ZTEST (defined at subsys/testsuite/ztest/Kconfig:4). Assignment ignored.">Loading Zephyr default modules (Zephyr base).
+-- Application: /home/mirafra/zephyrproject/zephyr/samples/twister
+-- CMake version: 3.22.1
+-- Found Python3: /home/mirafra/zephyrproject/.venv/bin/python (found suitable version "3.12.16", minimum required is "3.12") found components: Interpreter 
+-- Cache files will be written to: /home/mirafra/.cache/zephyr
+-- Zephyr version: 4.4.0 (/home/mirafra/zephyrproject/zephyr)
+-- Found west (found suitable version "1.5.0", minimum required is "0.14.0")
+-- Board: qemu_x86, qualifiers: atom
+-- Found host-tools: zephyr 1.0.1 (/home/mirafra/zephyr-sdk-1.0.1)
+-- Found toolchain: zephyr 1.0.1 (/home/mirafra/zephyr-sdk-1.0.1)
+-- Found Dtc: /home/mirafra/zephyr-sdk-1.0.1/hosttools/sysroots/x86_64-pokysdk-linux/usr/bin/dtc (found suitable version "1.7.0", minimum required is "1.4.6") 
+-- Found BOARD.dts: /home/mirafra/zephyrproject/zephyr/boards/qemu/x86/qemu_x86.dts
+-- Generated zephyr.dts: /home/mirafra/zephyrproject/zephyr/samples/twister/twister-out/qemu_x86_atom/zephyr_gnu/samples/twister/application.math/zephyr/zephyr.dts
+-- Generated pickled edt: /home/mirafra/zephyrproject/zephyr/samples/twister/twister-out/qemu_x86_atom/zephyr_gnu/samples/twister/application.math/zephyr/edt.pickle
+-- Generated devicetree_generated.h: /home/mirafra/zephyrproject/zephyr/samples/twister/twister-out/qemu_x86_atom/zephyr_gnu/samples/twister/application.math/zephyr/include/generated/zephyr/devicetree_generated.h
+
+/home/mirafra/zephyrproject/zephyr/samples/twister/prj.conf:1: warning: 'Y' is not a valid value for the bool symbol ZTEST (defined at subsys/testsuite/ztest/Kconfig:4). Assignment ignored.
+Parsing /home/mirafra/zephyrproject/zephyr/Kconfig
+Loaded configuration '/home/mirafra/zephyrproject/zephyr/boards/qemu/x86/qemu_x86_defconfig'
+Merged configuration '/home/mirafra/zephyrproject/zephyr/samples/twister/prj.conf'
+Merged configuration '/home/mirafra/zephyrproject/zephyr/samples/twister/twister-out/qemu_x86_atom/zephyr_gnu/samples/twister/application.math/zephyr/misc/generated/extra_kconfig_options.conf'
+
+error: Aborting due to Kconfig warnings
+
+CMake Error at /home/mirafra/zephyrproject/zephyr/cmake/modules/kconfig.cmake:424 (message):
+  command failed with return code: 1
+Call Stack (most recent call first):
+  /home/mirafra/zephyrproject/zephyr/cmake/modules/zephyr_default.cmake:129 (include)
+  /home/mirafra/zephyrproject/zephyr/share/zephyr-package/cmake/ZephyrConfig.cmake:66 (include)
+  /home/mirafra/zephyrproject/zephyr/share/zephyr-package/cmake/ZephyrConfig.cmake:92 (include_boilerplate)
+  CMakeLists.txt:2 (find_package)
+
+
+-- Configuring incomplete, errors occurred!
+</error>
+		</testcase>
+	</testsuite>
+</testsuites>

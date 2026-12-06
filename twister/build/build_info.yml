@@ -1,0 +1,4 @@
+west:
+  command: /home/mirafra/zephyrproject/.venv/bin/west build -t run
+  topdir: /home/mirafra/zephyrproject
+  version: 1.5.0
