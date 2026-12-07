@@ -1,0 +1,5 @@
+west:
+  command: /home/mirafra/zephyrproject/.venv/bin/west build -p always -b stm32f4_disco
+    -d build
+  topdir: /home/mirafra/zephyrproject
+  version: 1.5.0
