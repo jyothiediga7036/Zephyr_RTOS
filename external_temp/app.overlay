@@ -1,0 +1,6 @@
+/ {
+    zephyr,user {
+        sensor-gpios = <&gpioa 1 GPIO_ACTIVE_LOW>;
+    };
+};
+
