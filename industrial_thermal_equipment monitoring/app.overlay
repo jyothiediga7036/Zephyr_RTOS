@@ -1,0 +1,41 @@
+#include <zephyr/dt-bindings/gpio/gpio.h>
+
+/*
+ * ILI9225 LCD on SPI1, using the project's pins (see README.md).
+ * PB6/PB7 are I2C1 (DS1307) in this project, so they are not used for the LCD.
+ *
+ *   PA5 = SCK (SPI1)     PA7 = MOSI (SPI1)     MISO not used
+ *   PA4 = CS  (GPIO, active low)
+ *   PB0 = D/C (GPIO)     PB1 = RESET (GPIO)
+ *
+ * The board definition puts SPI1 chip select on PA4 (cs-gpios). It is
+ * removed here because the LCD driver drives PA4 itself (src/ili9225.c).
+ */
+&spi1 {
+    status = "okay";
+    pinctrl-0 = <&spi1_sck_pa5 &spi1_mosi_pa7>;
+    pinctrl-names = "default";
+    /delete-property/ cs-gpios;
+};
+
+
+/* ESP-07 (ESP8266) on USART6 (PC6 TX / PC7 RX). The console is not used on it. */
+/ {
+    aliases {
+        esp-uart = &usart6;
+    };
+};
+
+&usart6 {
+    status = "okay";
+    current-speed = <115200>;
+};
+
+/*
+ * USART2 (PA2/PA3, the PC console) is driven by the project's own register
+ * driver (src/main.c, drivers/usart). Turn off Zephyr's usart2 driver so it
+ * does not register the same interrupt (IRQ 38) a second time.
+ */
+&usart2 {
+    status = "disabled";
+};
