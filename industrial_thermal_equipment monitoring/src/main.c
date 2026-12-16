@@ -16,61 +16,38 @@
 #include <stdio.h>
 #include <zephyr/sys/printk.h>
 
-/* ---------- settings ---------- */
 
-/* USART2 sits on APB1; its clock is the fixed value in bus_clocks.h. */
+
 #define USART2_BAUD            115200U
 #define USART2_IRQ_PRIORITY    2
 
-/* Temperature limits on the 0..1000 scale (placeholders, set your own). */
+
 #define WARN_TEMP_LEVEL  600U
 #define CRIT_TEMP_LEVEL  800U
 
-/* 0 = the temp pot alone sets temp, from 0 to 1000 (coal does not limit it).
- * 1 = temp is limited to coal x 10 (the old behaviour).
- */
 #define TEMP_LIMITED_BY_COAL  0
-
-/* Coal and temp. The coal pot sets coal at all times (0..100 %). The temp
- * pot sets the wanted temperature, limited to coal x 10 (coal 50 % -> up to
- * 500). The temp pot never changes coal.
- */
 
 #define STATE_NORMAL    0U
 #define STATE_WARN      1U
 #define STATE_CRITICAL  2U
 
-/* ---------- LEDs (STM32F4DISCOVERY) ---------- */
-
-/* Only warn and critical use LEDs; normal = all LEDs off.
- * To change a pin, edit the port / pin number here.
- */
 static gpio_stm32_t led_orange = { MY_GPIOD, 13U, MY_GPIO_MODE_OUTPUT };
 static gpio_stm32_t led_red    = { MY_GPIOD, 14U, MY_GPIO_MODE_OUTPUT };
 
-/* ---------- RTC date/time and state-change events ---------- */
 
-#define RTC_ERR_HALTED  (-100)      /* DS1307 clock-halt bit is set */
+#define RTC_ERR_HALTED  (-100)      
 
-/* 1 = if the DS1307 is halted (new chip / dead battery), set it once
- * from the time this firmware was built. 0 = never write the RTC.
- */
+
 #define RTC_SET_FROM_BUILD_IF_HALTED  1
 
 struct rtc_dt {
-    uint8_t year;       /* 0..99  (20yy) */
-    uint8_t month;      /* 1..12 */
-    uint8_t date;       /* 1..31 */
+    uint8_t year;       
+    uint8_t month;      
+    uint8_t date;      
     uint8_t hour;
     uint8_t minute;
     uint8_t second;
 };
-
-/* Sent by the temp thread; printed by the display thread. In warn /
- * critical it becomes a LOG line with the RTC date and time.
- */
-
-/* In warn / critical, log again when temp moved by at least this much. */
 #define TEMP_LOG_STEP  20U
 
 struct state_event {
@@ -79,24 +56,20 @@ struct state_event {
     uint32_t coal;
 };
 
-K_MUTEX_DEFINE(usart_mutex);   /* one thread prints a line at a time */
-K_MUTEX_DEFINE(i2c_mutex);     /* RTC reads (display) and writes (rx) never overlap */
+K_MUTEX_DEFINE(usart_mutex);  
+K_MUTEX_DEFINE(i2c_mutex);     
 
 K_MSGQ_DEFINE(event_q, sizeof(struct state_event), 8, 4);
-
-/* Bytes received on USART2 (filled by the RX interrupt). */
 K_MSGQ_DEFINE(rx_q, sizeof(uint8_t), 64, 1);
 
-/* ---------- shared data between threads ---------- */
 
-K_MUTEX_DEFINE(adc_mutex);      /* only one thread reads the ADC at a time */
-K_MUTEX_DEFINE(data_mutex);     /* protects the three values below */
+K_MUTEX_DEFINE(adc_mutex);     
+K_MUTEX_DEFINE(data_mutex);    
 
-static uint32_t shared_coal_pct;    /* 0..100 */
-static uint32_t shared_temp;        /* 0..1000, limited by coal */
-static uint8_t  shared_state;       /* STATE_NORMAL / WARN / CRITICAL */
+static uint32_t shared_coal_pct;    
+static uint32_t shared_temp;      
+static uint8_t  shared_state;      
 
-/* ---------- threads ---------- */
 
 static void coal_thread(void *p1, void *p2, void *p3);
 static void rx_thread(void *p1, void *p2, void *p3);
@@ -105,7 +78,7 @@ static void display_thread(void *p1, void *p2, void *p3);
 static void led_thread(void *p1, void *p2, void *p3);
 static void wifi_thread(void *p1, void *p2, void *p3);
 
-/* Created now, started from main() after the hardware is ready. */
+
 K_THREAD_DEFINE(coal_tid,    1024, coal_thread,    NULL, NULL, NULL, 5, 0, SYS_FOREVER_MS);
 K_THREAD_DEFINE(temp_tid,    1024, temp_thread,    NULL, NULL, NULL, 5, 0, SYS_FOREVER_MS);
 K_THREAD_DEFINE(rx_tid,      1024, rx_thread,      NULL, NULL, NULL, 6, 0, SYS_FOREVER_MS);
@@ -113,9 +86,9 @@ K_THREAD_DEFINE(led_tid,     1024, led_thread,     NULL, NULL, NULL, 6, 0, SYS_F
 K_THREAD_DEFINE(display_tid, 3072, display_thread, NULL, NULL, NULL, 7, 0, SYS_FOREVER_MS);
 K_THREAD_DEFINE(wifi_tid,    3072, wifi_thread,    NULL, NULL, NULL, 8, 0, SYS_FOREVER_MS);
 
-/* ---------- helpers ---------- */
 
-/* Coal percentage 0..100 from the 12-bit reading 0..4095. */
+
+
 static uint32_t percent_from_raw(uint16_t raw)
 {
     uint32_t pct = ((uint32_t)raw * 100U) / 4095U;
@@ -123,7 +96,6 @@ static uint32_t percent_from_raw(uint16_t raw)
     return (pct > 100U) ? 100U : pct;
 }
 
-/* Temperature 0..1000 from the 12-bit reading 0..4095. */
 static uint32_t temp_from_raw(uint16_t raw)
 {
     uint32_t value = ((uint32_t)raw * 1000U) / 4095U;
@@ -131,7 +103,6 @@ static uint32_t temp_from_raw(uint16_t raw)
     return (value > 1000U) ? 1000U : value;
 }
 
-/* Average 16 reads of one ADC channel. Call with adc_mutex held. */
 static uint16_t read_average(uint8_t channel)
 {
     uint32_t sum = 0U;
@@ -154,10 +125,6 @@ static const char *state_name(uint8_t state)
     return "critical";
 }
 
-/* Read date and time from the DS1307 through the RTC driver.
- * Returns 0 on success, RTC_ERR_HALTED if the clock is stopped, or an
- * error code from the driver / I2C layer.
- */
 static int read_rtc(struct rtc_dt *t)
 {
     rtc_datetime_t dt = { 0 };
@@ -187,7 +154,7 @@ static int read_rtc(struct rtc_dt *t)
     return 0;
 }
 
-/* Month number 1..12 from the "Mmm" in __DATE__. */
+
 static uint8_t month_from_name(const char *m)
 {
     static const char names[] = "JanFebMarAprMayJunJulAugSepOctNovDec";
@@ -201,12 +168,7 @@ static uint8_t month_from_name(const char *m)
     return 1U;
 }
 
-/* Write a date and time (year = 0..99) into the DS1307 through the RTC
- * driver. The driver starts the clock and calculates the day of week.
- * Returns 0 on success.
- */
-static int set_rtc(uint8_t year, uint8_t month, uint8_t date,
-                   uint8_t hour, uint8_t min, uint8_t sec)
+static int set_rtc(uint8_t year, uint8_t month, uint8_t date,uint8_t hour, uint8_t min, uint8_t sec)
 {
     rtc_datetime_t dt = { 0 };
     int ret;
@@ -217,7 +179,7 @@ static int set_rtc(uint8_t year, uint8_t month, uint8_t date,
     dt.hours   = hour;
     dt.minutes = min;
     dt.seconds = sec;
-    dt.day     = 0U;            /* 0 = calculate the weekday */
+    dt.day     = 0U;           
 
     k_mutex_lock(&i2c_mutex, K_FOREVER);
     ret = rtc_set_datetime(&dt);
@@ -225,10 +187,6 @@ static int set_rtc(uint8_t year, uint8_t month, uint8_t date,
 
     return ret;
 }
-
-/* Fallback: set the RTC from the time this firmware was built
- * (__DATE__ "Dec 10 2026", __TIME__ "11:02:15").
- */
 static int set_rtc_from_build(void)
 {
     static const char d[] = __DATE__;
@@ -243,7 +201,7 @@ static int set_rtc_from_build(void)
     return set_rtc(year, month, date, hour, min, sec);
 }
 
-/* ---------- USART output (used only by display_thread) ---------- */
+
 
 static void usart_put_str(const char *s)
 {
@@ -295,7 +253,6 @@ static void usart_put_datetime(const struct rtc_dt *t, int rtc_ok)
     usart_put_2digits(t->second);
 }
 
-/* ---------- thread 1: coal setting (PA1) ---------- */
 
 static void coal_thread(void *p1, void *p2, void *p3)
 {
@@ -320,7 +277,7 @@ static void coal_thread(void *p1, void *p2, void *p3)
     }
 }
 
-/* ---------- thread 2: temperature (PC0), limited by coal ---------- */
+
 
 static void temp_thread(void *p1, void *p2, void *p3)
 {
@@ -339,7 +296,7 @@ static void temp_thread(void *p1, void *p2, void *p3)
         uint32_t temp_now;
         uint8_t state;
 
-        /* Temperature asked for by the temp pot (can go up or down). */
+       
         k_mutex_lock(&adc_mutex, K_FOREVER);
         raw = read_average(ADC_CH_TEMP);
         k_mutex_unlock(&adc_mutex);
@@ -350,16 +307,14 @@ static void temp_thread(void *p1, void *p2, void *p3)
         coal = shared_coal_pct;
         k_mutex_unlock(&data_mutex);
 
-        /* Coal decides the highest temperature that can be reached:
-         * coal 0 % -> 0, coal 50 % -> 500, coal 100 % -> 1000.
-         */
+        
 
 #if TEMP_LIMITED_BY_COAL
         allowed = coal * 10U;
         temp_now = (temp_req < allowed) ? temp_req : allowed;
 #else
         allowed = 1000U;
-        temp_now = temp_req;            /* temp pot only: up and down freely */
+        temp_now = temp_req;           
 #endif
         (void)allowed;
 
@@ -376,11 +331,6 @@ static void temp_thread(void *p1, void *p2, void *p3)
         shared_temp = temp_now;
         shared_state = state;
         k_mutex_unlock(&data_mutex);
-
-        /* Tell the display thread when the state changes, and, while in
-         * warn / critical, whenever temp moved by TEMP_LOG_STEP or more.
-         * K_NO_WAIT: this thread must never block here.
-         */
         {
             uint32_t diff = (temp_now > last_logged_temp) ?
                             (temp_now - last_logged_temp) :
@@ -405,7 +355,7 @@ static void temp_thread(void *p1, void *p2, void *p3)
     }
 }
 
-/* ---------- thread 3: LCD and USART display ---------- */
+
 
 static void display_thread(void *p1, void *p2, void *p3)
 {
@@ -469,21 +419,15 @@ static void display_thread(void *p1, void *p2, void *p3)
         usart_put_str("\r\n");
         k_mutex_unlock(&usart_mutex);
 
-        /* Wait up to 500 ms. If the temp thread reports a state change,
-         * wake at once and log it with the RTC date and time.
-         */
         if (k_msgq_get(&event_q, &ev, K_MSEC(500)) == 0) {
             if (ev.state != STATE_NORMAL) {
-                /* warn / critical: date, time, temp, coal, state.
-                 * tools/log_uart.py saves the LOG lines to a .txt file.
-                 */
                 rtc_ok = (read_rtc(&now) == 0);
                 k_mutex_lock(&usart_mutex, K_FOREVER);
                 usart_put_str("LOG ");
                 usart_put_datetime(&now, rtc_ok);
             } else {
                 k_mutex_lock(&usart_mutex, K_FOREVER);
-                usart_put_str("INFO");      /* normal: no date / time, not logged */
+                usart_put_str("INFO");      
             }
 
             usart_put_str(" temp=");
@@ -497,11 +441,6 @@ static void display_thread(void *p1, void *p2, void *p3)
         }
     }
 }
-
-/* ---------- thread: set the RTC from the PC over USART2 (PA3 RX) ----------
- * The PC sends one line:  SETTIME 2026-12-10 11:02:15
- * tools/log_uart.py sends it automatically with the PC's current time.
- */
 
 static int two_digits(const char *p)
 {
@@ -522,7 +461,7 @@ static void handle_command(const char *line)
         }
     }
 
-    /* "SETTIME YYYY-MM-DD HH:MM:SS" = 27 characters. */
+   
     yh = two_digits(&line[8]);
     yl = two_digits(&line[10]);
     mo = two_digits(&line[13]);
@@ -547,9 +486,6 @@ static void handle_command(const char *line)
     }
 }
 
-/* USART2 RX interrupt: move every received byte into rx_q. Reading SR then
- * DR also clears an overrun error, so the receiver never stays blocked.
- */
 static void usart2_isr(const void *arg)
 {
     uint32_t sr = USART2->SR;
@@ -602,7 +538,6 @@ static void rx_thread(void *p1, void *p2, void *p3)
     }
 }
 
-/* ---------- thread 4: LED blinking by state ---------- */
 
 static void led_thread(void *p1, void *p2, void *p3)
 {
@@ -624,15 +559,15 @@ static void led_thread(void *p1, void *p2, void *p3)
         my_gpio_output(&led_red, 0U);
 
         if (state == STATE_NORMAL) {
-            k_msleep(100U);             /* normal: no LED, just re-check */
+            k_msleep(100U);             
             continue;
         }
 
         if (state == STATE_WARN) {
-            led = &led_orange;          /* medium blink */
+            led = &led_orange;          
             period = 250U;
         } else {
-            led = &led_red;             /* fast blink */
+            led = &led_red;             
             period = 100U;
         }
 
@@ -643,11 +578,7 @@ static void led_thread(void *p1, void *p2, void *p3)
     }
 }
 
-/* ---------- thread 5: send the LCD data to the laptop over WiFi ----------
- * Joins the hotspot through the on-board ESP-07 (USART6), opens TCP to the
- * laptop and sends one line per second with the values the LCD shows.
- * On the laptop run: python3 tools/lcd_monitor.py
- */
+
 
 static void wifi_log(const char *s)
 {
@@ -679,7 +610,7 @@ static bool wifi_join(void)
         return false;
     }
 
-    /* Already joined? Otherwise join the hotspot. */
+    
     (void)esp_at_cmd("AT+CWJAP?", "OK", "ERROR", 3000);
     if (!esp_at_contains("+CWJAP:")) {
         snprintk(cmd, sizeof(cmd), "AT+CWJAP=\"%s\",\"%s\"", WIFI_SSID, WIFI_PASS);
@@ -730,7 +661,7 @@ static void wifi_thread(void *p1, void *p2, void *p3)
     (void)p2;
     (void)p3;
 
-    k_msleep(3000);                 /* let the ESP-07 start up */
+    k_msleep(3000);                
 
     while (1) {
         uint32_t coal;
@@ -745,7 +676,7 @@ static void wifi_thread(void *p1, void *p2, void *p3)
         if (joined && !link) {
             link = wifi_open_tcp();
             if (!link) {
-                joined = false;     /* join again on the next pass */
+                joined = false;   
             }
         }
         if (!link) {
@@ -782,7 +713,6 @@ static void wifi_thread(void *p1, void *p2, void *p3)
     }
 }
 
-/* ---------- main: set up the hardware, then start the threads ---------- */
 
 int main(void)
 {
@@ -791,7 +721,7 @@ int main(void)
     usart_put_str("Final project start\r\n");
     usart2_rx_irq_init();
 
-    /* Bus clocks from RCC (bus_clocks.h): baud and I2C timing depend on them. */
+    
     usart_put_str("HCLK=");
     usart_put_uint(bus_hclk_hz());
     usart_put_str(" PCLK1=");
@@ -800,11 +730,10 @@ int main(void)
     usart_put_uint(bus_pclk2_hz());
     usart_put_str("\r\n");
 
-    /* LEDs. */
+   
     my_gpio_init(&led_orange);
     my_gpio_init(&led_red);
 
-    /* I2C1 (PB6 SCL, PB7 SDA): DS1307 RTC. */
     if (my_i2c_init() != 0) {
         usart_put_str("I2C init failed\r\n");
     }
@@ -823,15 +752,12 @@ int main(void)
     }
 #endif
 
-    /* ADC: coal pot on PA1, temp pot on PC0. */
     my_adc_init();
 
-    /* LCD on SPI1: labels drawn once. */
+    
     usart_put_str("LCD init...\r\n");
     ili9225_init();
     usart_put_str("LCD init done\r\n");
-
-    /* Colour test: if the screen turns red, green, blue the LCD wiring works. */
     ili9225_clear(ILI9225_RED);
     k_msleep(300);
     ili9225_clear(ILI9225_GREEN);
@@ -839,7 +765,6 @@ int main(void)
     ili9225_clear(ILI9225_BLUE);
     k_msleep(300);
 
-    /* Start-up screen: HELLO and the whole alphabet. */
     ili9225_show_hello();
     k_msleep(1000);
     ili9225_show_alphabet();
@@ -848,12 +773,12 @@ int main(void)
     ili9225_show_coal_label();
     ili9225_show_temp_label();
 
-    /* ESP-07 link on USART6 (Zephyr UART driver, see app.overlay). */
+    
     if (esp_at_init() != 0) {
         usart_put_str("ESP USART6 not ready\r\n");
     }
 
-    /* Everything is ready: start the threads. */
+
     k_thread_start(coal_tid);
     k_thread_start(temp_tid);
     k_thread_start(rx_tid);
