@@ -32,11 +32,6 @@
 
 
 static const struct device *const lcd_spi = DEVICE_DT_GET(LCD_SPI_NODE);
-/* LCD control pins. The GPIO controllers come from the board labels gpioa and
- * gpiob (the overlay uses the same labels). Pin numbers and polarity are set
- * here, the same pins as the register-level version:
- *   D/C = PB0 (active high), RESET = PB1 (active high), CS = PA4 (active low).
- */
 struct lcd_pin {
     const struct device *port;
     uint8_t pin;
@@ -47,7 +42,7 @@ static const struct lcd_pin lcd_dc  = { DEVICE_DT_GET(DT_NODELABEL(gpiob)), 0U, 
 static const struct lcd_pin lcd_rst = { DEVICE_DT_GET(DT_NODELABEL(gpiob)), 1U, false };
 static const struct lcd_pin lcd_cs  = { DEVICE_DT_GET(DT_NODELABEL(gpioa)), 4U, true };
 
-/* Configure the pin as output at a logical level (active_low is applied). */
+// Configure the pin as output at a logical level
 static int lcd_pin_init(const struct lcd_pin *p, int logical)
 {
     int physical = logical ^ (p->active_low ? 1 : 0);
@@ -56,7 +51,7 @@ static int lcd_pin_init(const struct lcd_pin *p, int logical)
                               physical ? GPIO_OUTPUT_HIGH : GPIO_OUTPUT_LOW);
 }
 
-/* Set a logical level (active_low is applied). */
+//Set a logical level (active_low is applied). 
 static int lcd_pin_set(const struct lcd_pin *p, int logical)
 {
     return gpio_pin_set_raw(p->port, p->pin,
@@ -178,7 +173,7 @@ static const uint8_t *glyph_for_char(char c)
     }
 }
 
-/* CS is active low: logical 1 pulls the LCD select line low. */
+// CS is active low: logical 1 pulls the LCD select line low. 
 static void lcd_cs_assert(void)
 {
     (void)lcd_pin_set(&lcd_cs, 1);
@@ -203,13 +198,13 @@ static int lcd_spi_send(const uint8_t *data, size_t len)
     return spi_write(lcd_spi, &lcd_spi_cfg, &tx);
 }
 
-/* D/C low = command or register index, high = register or pixel data. */
+// D/C low = command or register index, high = register or pixel data. 
 static int lcd_set_dc(bool data_mode)
 {
     return lcd_pin_set(&lcd_dc, data_mode ? 1 : 0);
 }
 
-/* Send one 16-bit value, MSB first. The caller asserts CS. */
+// Send one 16-bit value, MSB first. The caller asserts CS.
 static int lcd_send_u16(bool data_mode, uint16_t value)
 {
     uint8_t bytes[2] = {
@@ -265,7 +260,7 @@ static int lcd_set_window(uint16_t x, uint16_t y,uint16_t width, uint16_t height
     return ret;
 }
 
-/* Start a GRAM write. The caller has asserted CS and set the window. */
+// Start a GRAM write. The caller has asserted CS and set the window. 
 static int lcd_gram_start(void)
 {
     int ret = lcd_send_u16(false, 0x0022U);
@@ -307,7 +302,7 @@ static int lcd_fill_rect(uint16_t x, uint16_t y,uint16_t width, uint16_t height,
         return ret;
     }
 
-    /* CS stays low for the whole pixel stream. */
+    // CS stays low for the whole pixel stream.
     lcd_cs_assert();
     ret = lcd_gram_start();
     for (uint16_t row = 0U; (ret == 0) && (row < height); row++) {
@@ -325,9 +320,7 @@ static void ili9225_fill_rect(uint16_t x, uint16_t y,
     (void)lcd_fill_rect(x, y, width, height, color);
 }
 
-/* ------------------------------------------------------------------ */
-/* Characters and text                                                 */
-/* ------------------------------------------------------------------ */
+
 
 void ili9225_draw_char(uint16_t x, uint16_t y, char c,
                        uint8_t scale, uint16_t fg, uint16_t bg)
@@ -443,9 +436,6 @@ void ili9225_init(void)
     lcd_ready = true;
 }
 
-/* ------------------------------------------------------------------ */
-/* Demo screens                                                        */
-/* ------------------------------------------------------------------ */
 
 void ili9225_show_hello(void)
 {
@@ -473,15 +463,12 @@ void ili9225_show_alphabet(void)
                       ILI9225_GREEN, ILI9225_BLACK);
 }
 
-/* ------------------------------------------------------------------ */
-/* Application screen ("coal", "temp", time, state)                    */
-/* ------------------------------------------------------------------ */
 
 #define TEXT_SCALE        2U
-#define CHAR_ADVANCE      (6U * TEXT_SCALE)          /* 5 columns + 1 gap */
+#define CHAR_ADVANCE      (6U * TEXT_SCALE)       
 #define CHAR_HEIGHT       (7U * TEXT_SCALE)
 #define LABEL_X           12U
-#define VALUE_X           (LABEL_X + 7U * CHAR_ADVANCE)   /* after "coal : " */
+#define VALUE_X           (LABEL_X + 7U * CHAR_ADVANCE)   
 
 #define TIME_Y            30U
 #define COAL_Y            90U
@@ -489,14 +476,14 @@ void ili9225_show_alphabet(void)
 #define STATE_Y           170U
 
 #define COAL_VALUE_CHARS  3U
-#define TEMP_VALUE_CHARS  4U      /* 0..1000 needs four digits */
+#define TEMP_VALUE_CHARS  4U     
 
 static void draw_white(uint16_t x, uint16_t y, const char *text)
 {
     (void)ili9225_draw_text(x, y, text, TEXT_SCALE, ILI9225_WHITE, ILI9225_BLACK);
 }
 
-/* Clear the screen and draw the static label "coal : ". */
+// Clear the screen and draw the static label "coal :"
 void ili9225_show_coal_label(void)
 {
     ili9225_clear(ILI9225_BLACK);
@@ -545,7 +532,7 @@ void ili9225_show_temp_value(uint16_t value)
     draw_white(VALUE_X, TEMP_Y, text);
 }
 
-/* Time as HH:MM:SS on the top line. */
+// Time as HH:MM:SS on the top line. 
 void ili9225_show_time(uint8_t hour, uint8_t minute, uint8_t second)
 {
     char text[9];
@@ -565,7 +552,8 @@ void ili9225_show_time(uint8_t hour, uint8_t minute, uint8_t second)
     draw_white(LABEL_X, TIME_Y, text);
 }
 
-/* State word ("normal", "warn" or "critical") on the bottom line. */
+// State word ("normal", "warn" or "critical") on the bottom line. 
+
 void ili9225_show_state(const char *text)
 {
     ili9225_fill_rect(LABEL_X, STATE_Y, 160U, CHAR_HEIGHT, ILI9225_BLACK);
